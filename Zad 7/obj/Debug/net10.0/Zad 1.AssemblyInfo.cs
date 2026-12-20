@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Zad 1")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3e378d331301006ccd2bb90fa75d09a81a74024d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Zad 1")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Zad 1")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

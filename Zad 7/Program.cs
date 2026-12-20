@@ -1,10 +1,10 @@
-﻿Player player = new Player("Maciek", 100, 25);
-Player player2 = new Player("Patryk", 220, 5);
-Enemy goblin = new Enemy("Goblin", 30, 8);
-
-int totalHP = 0;
+﻿int totalHP = 0;
 int defeated = 0;
 int i = 1;
+int qpotions = 1;
+
+Player player = new Player("Patryk", 220, 5);
+Item potion = new Item("Potion", 30, 1, 23);
 
 List<Enemy> enemies = new List<Enemy>
 {
@@ -42,26 +42,43 @@ Console.WriteLine($"Pokonani przeciwnicy: {defeated}");
 player.GetExp(150);
 Console.WriteLine($"Maciek's EXP: {player.Experience}, Maciek's LEVEL: {player.Level}");
 Console.WriteLine($"Maciek's Health: {player.Health}");
-Console.WriteLine($"Patryk's Health: {player2.Health}");
 
-Console.Write("Którego przeciwnika chcesz zaatakować: ");
-int choose = int.Parse(Console.ReadLine());
+int a = int.Parse(Console.ReadLine());
 
-
-if(choose >= 1 && choose <= enemies.Count)
+while(a >= 1 && a <= 3)
+switch(a)
 {
-    int tura = 1;
-    Enemy target = enemies[choose - 1];
-    Console.WriteLine($"Walka z {target.Name}");
+    case 1:
+        Console.Write("Którego przeciwnika chcesz zaatakować: ");
+        int choose = int.Parse(Console.ReadLine());
 
-    CheckStatus(target);
+        if(choose >= 1 && choose <= enemies.Count)
+        {
+            int tura = 1;
+            Enemy target = enemies[choose - 1];
+            Console.WriteLine($"Walka z {target.Name}");
 
-    Turn(tura, target);
+            CheckStatus(target);
+
+            Turn(tura, target);
+        }
+        else
+        {
+            Console.WriteLine("Zły numer");
+        }
+    break;
+    case 2:
+        //ShowEQ();
+    break;
+    case 3:
+        qpotions = BuyPotion(potion);
+    break;
+    default:
+        Console.WriteLine("Wrong Number!");
+    break;
 }
-else
-{
-    Console.WriteLine("Zły numer");
-}
+
+
 
 void CheckStatus(Enemy target)
 {
@@ -98,4 +115,21 @@ void Turn(int turnLocal, Enemy target)
         }
         turnLocal++;
     } 
+}
+
+int BuyPotion(Item potion)
+{
+    if(player.Gold >= potion.Price)
+    {
+        Console.WriteLine("You bought a potion!");
+        qpotions++;
+        Console.WriteLine($"Potions: {qpotions}");
+        player.Gold -= potion.Price;
+    }
+    else
+    {
+        Console.WriteLine("You don't have enough money!");
+    }
+
+    return qpotions;
 }
