@@ -3,8 +3,8 @@ int defeated = 0;
 int i = 1;
 int qpotions = 1;
 
-Player player = new Player("Patryk", 220, 5);
-Item potion = new Item("Potion", 30, 1, 23);
+Player player = new Player("Patryk", 220, 23);
+Item potion = new Item("Potion", 1, 30, 23);
 
 List<Enemy> enemies = new List<Enemy>
 {
@@ -43,12 +43,16 @@ player.GetExp(150);
 Console.WriteLine($"Maciek's EXP: {player.Experience}, Maciek's LEVEL: {player.Level}");
 Console.WriteLine($"Maciek's Health: {player.Health}");
 
-int a = int.Parse(Console.ReadLine());
-
-while(a >= 1 && a <= 3)
+string a = "0";
+while(a != "4")
+{
+    Console.WriteLine("1. Zaatakuj potwora");
+    Console.WriteLine("2. Sprawdź ekwipunek");
+    Console.WriteLine("3. Zakup miksturę");
+a = Console.ReadLine();
 switch(a)
 {
-    case 1:
+    case "1":
         Console.Write("Którego przeciwnika chcesz zaatakować: ");
         int choose = int.Parse(Console.ReadLine());
 
@@ -67,17 +71,17 @@ switch(a)
             Console.WriteLine("Zły numer");
         }
     break;
-    case 2:
-        //ShowEQ();
+    case "2":
+        ShowEQ(potion);
     break;
-    case 3:
+    case "3":
         qpotions = BuyPotion(potion);
     break;
     default:
         Console.WriteLine("Wrong Number!");
     break;
 }
-
+}
 
 
 void CheckStatus(Enemy target)
@@ -90,15 +94,32 @@ void Turn(int turnLocal, Enemy target)
 {
     while(target.IsAlive() && player.IsAlive())
     {        
-        Console.WriteLine($"Tura {turnLocal}");
-        target.TakeDamage(20);
-        Console.WriteLine($"{target.Name}: {target.Health} HP");
+        Console.WriteLine("1. Atak");
+        Console.WriteLine("2. Leczenie");
+        string chooseLocal = Console.ReadLine();
 
-        if(target.IsAlive())
+        Console.WriteLine($"Tura {turnLocal}");
+
+        switch(chooseLocal)
         {
-            player.TakeDamage(target.Damage);
-            Console.WriteLine($"{player.Name}: {player.Health} HP");
+            case "1":
+                target.TakeDamage(20);
+                Console.WriteLine($"{target.Name}: {target.Health} HP");
+                if(target.IsAlive())
+                {
+                    player.TakeDamage(target.Damage);
+                    Console.WriteLine($"{player.Name}: {player.Health} HP");
             
+                }
+            break;
+            case "2":
+                if(target.IsAlive())
+                {
+                    player.TakeDamage(target.Damage);
+                    Console.WriteLine($"{player.Name}: {player.Health} HP");
+            
+                }
+            break;
         }
 
         Console.WriteLine($"End of turn {turnLocal}.");
@@ -122,8 +143,8 @@ int BuyPotion(Item potion)
     if(player.Gold >= potion.Price)
     {
         Console.WriteLine("You bought a potion!");
-        qpotions++;
-        Console.WriteLine($"Potions: {qpotions}");
+        potion.Quantity++;
+        Console.WriteLine($"Potions: {potion.Quantity}");
         player.Gold -= potion.Price;
     }
     else
@@ -131,5 +152,10 @@ int BuyPotion(Item potion)
         Console.WriteLine("You don't have enough money!");
     }
 
-    return qpotions;
+    return potion.Quantity;
+}
+
+void ShowEQ(Item potion)
+{
+    Console.WriteLine($"Potions: {potion.Quantity}");
 }
