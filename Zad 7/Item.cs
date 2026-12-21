@@ -14,4 +14,9 @@ class Item
         Quantity = quantity;
         Price = price;
     }
+
+    public void PotionInc()
+    {
+        Quantity++;
+    }
 }

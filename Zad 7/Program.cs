@@ -1,7 +1,6 @@
 ﻿int totalHP = 0;
 int defeated = 0;
 int i = 1;
-int qpotions = 1;
 
 Player player = new Player("Patryk", 220, 23);
 Item potion = new Item("Potion", 1, 30, 23);
@@ -75,7 +74,7 @@ switch(a)
         ShowEQ(potion);
     break;
     case "3":
-        qpotions = BuyPotion(potion);
+        BuyPotion();
     break;
     default:
         Console.WriteLine("Wrong Number!");
@@ -109,20 +108,31 @@ void Turn(int turnLocal, Enemy target)
                 {
                     player.TakeDamage(target.Damage);
                     Console.WriteLine($"{player.Name}: {player.Health} HP");
-            
+                    Console.WriteLine($"End of turn {turnLocal}.");
+                    turnLocal++;
+                }
+                else
+                {
+                    Console.WriteLine($"End of turn {turnLocal}.");
+                    turnLocal++;
                 }
             break;
             case "2":
-                if(target.IsAlive())
+                if(target.IsAlive() && potion.Quantity > 0)
                 {
+                    player.Heal(potion.HealPoints);
+                    potion.Quantity--;
                     player.TakeDamage(target.Damage);
                     Console.WriteLine($"{player.Name}: {player.Health} HP");
-            
+                    Console.WriteLine($"End of turn {turnLocal}.");
+                    turnLocal++;
+                }
+                else if(target.IsAlive() && potion.Quantity <= 0)
+                {
+                    Console.WriteLine("Can't Heal! No potions!");
                 }
             break;
         }
-
-        Console.WriteLine($"End of turn {turnLocal}.");
 
         if(!target.IsAlive())
         {
@@ -134,25 +144,21 @@ void Turn(int turnLocal, Enemy target)
         {
             Console.WriteLine("Nie żyjesz!");
         }
-        turnLocal++;
     } 
 }
 
-int BuyPotion(Item potion)
+void BuyPotion()
 {
     if(player.Gold >= potion.Price)
     {
-        Console.WriteLine("You bought a potion!");
-        potion.Quantity++;
-        Console.WriteLine($"Potions: {potion.Quantity}");
+        potion.PotionInc();
         player.Gold -= potion.Price;
+        Console.WriteLine($"Bought potion! Potions: {potion.Quantity}");
     }
     else
     {
-        Console.WriteLine("You don't have enough money!");
+        Console.WriteLine("Can't buy! Not enough money!");
     }
-
-    return potion.Quantity;
 }
 
 void ShowEQ(Item potion)
